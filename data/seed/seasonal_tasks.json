@@ -1,0 +1,74 @@
+[
+  {
+    "task_id": "task-01",
+    "title": "Replace HVAC 16x25x1 MERV-13 furnace filter",
+    "appliance_id": "app-hvac-01",
+    "season": "spring",
+    "frequency_days": 90,
+    "last_completed": "2025-12-01",
+    "due_date": "2026-03-01",
+    "status": "overdue",
+    "estimated_diy_cost_usd": 24.0,
+    "diy_safe": true
+  },
+  {
+    "task_id": "task-02",
+    "title": "Flush HydroMax water heater tank sediment",
+    "appliance_id": "app-wh-03",
+    "season": "spring",
+    "frequency_days": 365,
+    "last_completed": "2025-01-15",
+    "due_date": "2026-01-15",
+    "status": "overdue",
+    "estimated_diy_cost_usd": 0.0,
+    "diy_safe": true
+  },
+  {
+    "task_id": "task-03",
+    "title": "Clean AquaShine dishwasher bottom mesh filter and spray arms",
+    "appliance_id": "app-dw-02",
+    "season": "spring",
+    "frequency_days": 30,
+    "last_completed": "2026-03-20",
+    "due_date": "2026-04-19",
+    "status": "due_soon",
+    "estimated_diy_cost_usd": 5.0,
+    "diy_safe": true
+  },
+  {
+    "task_id": "task-04",
+    "title": "Test smoke and carbon monoxide detectors & replace batteries",
+    "appliance_id": null,
+    "season": "spring",
+    "frequency_days": 180,
+    "last_completed": "2025-09-20",
+    "due_date": "2026-03-19",
+    "status": "overdue",
+    "estimated_diy_cost_usd": 18.0,
+    "diy_safe": true
+  },
+  {
+    "task_id": "task-05",
+    "title": "Verify EcoDial Pro thermostat cooling schedule before summer",
+    "appliance_id": "app-thm-04",
+    "season": "spring",
+    "frequency_days": 180,
+    "last_completed": "2025-10-25",
+    "due_date": "2026-04-23",
+    "status": "due_soon",
+    "estimated_diy_cost_usd": 0.0,
+    "diy_safe": true
+  },
+  {
+    "task_id": "task-06",
+    "title": "Clean exterior gutter downspouts and verify sump drainage",
+    "appliance_id": null,
+    "season": "winter",
+    "frequency_days": 180,
+    "last_completed": "2026-04-02",
+    "due_date": "2026-10-01",
+    "status": "completed",
+    "estimated_diy_cost_usd": 0.0,
+    "diy_safe": true
+  }
+]

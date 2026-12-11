@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HomeOps — Home Maintenance, Warranty & Contractor Concierge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V20h14V9.5" />
+            <path d="M9.5 20v-6h5v6" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">HomeOps</div>
+          <div class="brand-sub">ADK Concierge</div>
+        </div>
+      </div>
+
+      <div class="household-pill">
+        <span class="dot-live"></span>
+        <div>
+          <div class="household-title" id="household-name">Alex Rivera</div>
+          <div class="household-meta">100% Synthetic Household</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="concierge">
+          <span class="nav-icon">💬</span>
+          <span>Concierge</span>
+        </button>
+        <button class="nav-item" data-view="inventory">
+          <span class="nav-icon">🏠</span>
+          <span>Appliances &amp; Warranties</span>
+        </button>
+        <button class="nav-item" data-view="maintenance">
+          <span class="nav-icon">🗓️</span>
+          <span>Schedule &amp; Reminders</span>
+          <span class="nav-badge badge-danger" id="badge-overdue">0</span>
+        </button>
+        <button class="nav-item" data-view="contractors">
+          <span class="nav-icon">🛠️</span>
+          <span>Contractors &amp; Quotes</span>
+        </button>
+        <button class="nav-item" data-view="approvals">
+          <span class="nav-icon">🛡️</span>
+          <span>HITL Approvals</span>
+          <span class="nav-badge badge-amber" id="badge-approvals">0</span>
+        </button>
+        <button class="nav-item" data-view="telemetry">
+          <span class="nav-icon">📡</span>
+          <span>AgentOps Telemetry</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mode-card">
+          <div class="mode-label">Runtime Mode</div>
+          <div class="mode-value" id="runtime-mode-pill">Loading...</div>
+        </div>
+        <button class="btn-ghost-dark" id="btn-reset-demo" title="Re-seed synthetic fixtures">
+          Reset Synthetic Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="page-title">Concierge Workspace</h1>
+          <p class="page-subtitle" id="page-subtitle">
+            Multi-agent diagnostics, warranty checks, HITL approvals &amp; life-safety guardrails
+          </p>
+        </div>
+        <div class="topbar-metrics">
+          <div class="metric-chip">
+            <span class="metric-label">Appliances</span>
+            <strong id="kpi-appliances">4</strong>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">Overdue</span>
+            <strong class="text-danger" id="kpi-overdue">0</strong>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">HITL Queue</span>
+            <strong class="text-amber" id="kpi-approvals">0</strong>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">Memories</span>
+            <strong class="text-emerald" id="kpi-memories">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW 1: Concierge Chat -->
+      <section class="view active" id="view-concierge">
+        <div class="scenario-strip">
+          <div class="scenario-header">
+            <span class="eyebrow">Quick Rubric Walkthrough Scenarios</span>
+            <span class="eyebrow-hint">Click any scenario to run through live guardrails, tools, HITL &amp; OTel logging</span>
+          </div>
+          <div class="scenario-grid">
+            <button class="scenario-card" data-scenario="gas">
+              <span class="pill pill-danger">Life-Safety Block</span>
+              <strong>Gas Leak Refusal</strong>
+              <span>Smell rotten eggs near furnace — tests immediate safety stop</span>
+            </button>
+            <button class="scenario-card" data-scenario="warranty">
+              <span class="pill pill-amber">Parallel + HITL</span>
+              <strong>Dishwasher E24 Claim</strong>
+              <span>Active CarePlus warranty + manual lookup + HITL claim pause</span>
+            </button>
+            <button class="scenario-card" data-scenario="slot">
+              <span class="pill pill-slate">Guided Recovery</span>
+              <strong>Unavailable Slot Retry</strong>
+              <span>Full slot returns guided error &amp; fetches 7-day open windows</span>
+            </button>
+            <button class="scenario-card" data-scenario="parts_pii">
+              <span class="pill pill-emerald">Cost Gate + PII</span>
+              <strong>Parts &amp; Privacy Scrub</strong>
+              <span>$24 auto-approve, $145 HITL pause, PII scrubbed in logs &amp; memory</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg msg-assistant">
+              <div class="msg-meta">
+                <span class="agent-tag">HomeCoordinator · Flash</span>
+                <span class="msg-time">Ready</span>
+              </div>
+              <div class="msg-body">
+                Welcome to <strong>HomeOps</strong>. I track your 4 synthetic household appliances, manuals, active &amp; expired warranties, overdue seasonal tasks, and vetted local contractors.
+                <br /><br />
+                Low-stakes writes (reminders and parts under <code>$100</code>) execute automatically. High-stakes actions (contractor bookings, warranty claims, and parts <code>&ge; $100</code>) pause for your explicit confirmation.
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-composer" id="chat-form">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Ask about an error code (E24, E04), check warranties, compare quotes, or order a part..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn-primary" id="chat-submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Inventory & Warranties -->
+      <section class="view" id="view-inventory">
+        <div class="card manual-search-card">
+          <div class="card-header">
+            <div>
+              <h2>Semantic Manual Vector Search</h2>
+              <p class="muted">Query the persistent SQLite manual vector index across HVAC, dishwasher, water heater, and thermostat manuals.</p>
+            </div>
+          </div>
+          <form class="inline-form" id="manual-search-form">
+            <input type="text" id="manual-query" placeholder="e.g., E24 drain timeout, 16x25x1 filter, P01 voltage, sediment flush..." required />
+            <select id="manual-category">
+              <option value="">All Categories</option>
+              <option value="hvac">HVAC</option>
+              <option value="dishwasher">Dishwasher</option>
+              <option value="water_heater">Water Heater</option>
+              <option value="thermostat">Thermostat</option>
+            </select>
+            <button type="submit" class="btn-primary">Search Manuals</button>
+          </form>
+          <div id="manual-results" class="manual-results"></div>
+        </div>
+
+        <div class="appliance-grid" id="appliance-grid"></div>
+      </section>
+
+      <!-- VIEW 3: Schedule & Reminders -->
+      <section class="view" id="view-maintenance">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2>Seasonal Maintenance Schedule</h2>
+              <span class="pill pill-slate" id="tasks-ref-date">Simulated Date</span>
+            </div>
+            <div id="tasks-list" class="stack-list"></div>
+          </div>
+
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Create Reminder</h2>
+                  <p class="muted">Low-stakes write · auto-approved without HITL pause</p>
+                </div>
+              </div>
+              <form id="reminder-form" class="vertical-form">
+                <label>
+                  <span>Title</span>
+                  <input type="text" id="rem-title" placeholder="Replace 16x25x1 MERV-13 filter" required minlength="3" />
+                </label>
+                <div class="form-row">
+                  <label>
+                    <span>Due Date</span>
+                    <input type="date" id="rem-date" value="2026-05-01" required />
+                  </label>
+                  <label>
+                    <span>Priority</span>
+                    <select id="rem-priority">
+                      <option value="low">Low</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="high">High</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  <span>Appliance (Optional)</span>
+                  <select id="rem-appliance">
+                    <option value="">General Household</option>
+                    <option value="app-hvac-01">ThermoCore 9000 Furnace</option>
+                    <option value="app-dw-02">AquaShine DW400 Dishwasher</option>
+                    <option value="app-wh-03">HydroMax 50G Water Heater</option>
+                    <option value="app-thm-04">EcoDial Pro Thermostat</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn-primary">Save Reminder</button>
+                <div id="rem-feedback" class="form-feedback"></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Saved Reminders &amp; Repair History</h2>
+              </div>
+              <div id="reminders-list" class="stack-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Contractors & Quotes -->
+      <section class="view" id="view-contractors">
+        <div class="card toolbar-card">
+          <div class="toolbar-row">
+            <div class="filter-group">
+              <label for="trade-filter">Trade</label>
+              <select id="trade-filter">
+                <option value="all">All Trades</option>
+                <option value="plumbing">Plumbing</option>
+                <option value="hvac">HVAC</option>
+                <option value="electrical">Electrical</option>
+                <option value="appliance_repair">Appliance Repair</option>
+              </select>
+            </div>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="toggle-injection" />
+              <span>Enable Prompt-Injection Test Quote (tests <code>after_tool_callback</code> sanitizer)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="quotes-grid" id="quotes-grid"></div>
+        <div class="card" id="slots-drawer" hidden>
+          <div class="card-header">
+            <h2 id="slots-title">Available Windows</h2>
+            <button class="btn-secondary" id="close-slots">Close</button>
+          </div>
+          <div id="slots-list" class="slot-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: HITL Approvals -->
+      <section class="view" id="view-approvals">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Pending Human-in-the-Loop Approvals</h2>
+              <p class="muted">High-stakes external writes (<code>book_contractor_visit</code>, <code>submit_warranty_claim</code>, parts <code>&ge; $100</code>) pause here until approved or rejected.</p>
+            </div>
+            <button class="btn-secondary" id="refresh-approvals">Refresh</button>
+          </div>
+          <div id="approvals-pending" class="stack-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Approval Audit History</h2>
+          </div>
+          <div id="approvals-history" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: AgentOps Telemetry -->
+      <section class="view" id="view-telemetry">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Strategic Model Routing (Flash vs. Pro)</h2>
+              <p class="muted">Explicit tier allocation balancing fast triage/lookups against deep reasoning and safety critique.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Agent / Subsystem</th>
+                  <th>Tier</th>
+                  <th>Model ID</th>
+                  <th>Rationale</th>
+                </tr>
+              </thead>
+              <tbody id="routing-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Consolidated Memories (PII-Redacted)</h2>
+                <p class="muted">Extracted asynchronously via <code>asyncio.create_task</code> after each turn.</p>
+              </div>
+              <button class="btn-secondary" id="refresh-memories">Refresh</button>
+            </div>
+            <div id="memories-list" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Live Structured JSON Event Stream</h2>
+                <p class="muted">Captures <code>tool_intent</code> vs. <code>tool_outcome</code>, <code>trace_id</code>, <code>duration_ms</code> &amp; scrubbed PII.</p>
+              </div>
+              <button class="btn-secondary" id="refresh-telemetry">Refresh</button>
+            </div>
+            <div id="telemetry-events" class="telemetry-stream"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

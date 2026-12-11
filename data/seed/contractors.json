@@ -1,0 +1,110 @@
+[
+  {
+    "contractor_id": "ctr-plumb-01",
+    "name": "Riverbend Plumbing & Drains",
+    "trade": "plumbing",
+    "license_number": "IL-PLB-90412",
+    "rating": 4.8,
+    "hourly_rate_usd": 125.0,
+    "diagnostic_fee_usd": 85.0,
+    "insured": true,
+    "slots": [
+      {
+        "slot_id": "slot-p1-full",
+        "date": "2026-04-16",
+        "window": "09:00-11:00",
+        "available": false
+      },
+      {
+        "slot_id": "slot-p1-open1",
+        "date": "2026-04-17",
+        "window": "08:30-10:30",
+        "available": true
+      },
+      {
+        "slot_id": "slot-p1-open2",
+        "date": "2026-04-20",
+        "window": "09:00-11:00",
+        "available": true
+      }
+    ]
+  },
+  {
+    "contractor_id": "ctr-hvac-02",
+    "name": "Prairie Air Mechanical",
+    "trade": "hvac",
+    "license_number": "IL-HVAC-44821",
+    "rating": 4.9,
+    "hourly_rate_usd": 140.0,
+    "diagnostic_fee_usd": 95.0,
+    "insured": true,
+    "slots": [
+      {
+        "slot_id": "slot-h2-open1",
+        "date": "2026-04-16",
+        "window": "10:00-12:00",
+        "available": true
+      },
+      {
+        "slot_id": "slot-h2-open2",
+        "date": "2026-04-18",
+        "window": "08:00-10:00",
+        "available": true
+      }
+    ]
+  },
+  {
+    "contractor_id": "ctr-elec-03",
+    "name": "BrightGrid Licensed Electric",
+    "trade": "electrical",
+    "license_number": "IL-ELC-77310",
+    "rating": 4.7,
+    "hourly_rate_usd": 150.0,
+    "diagnostic_fee_usd": 110.0,
+    "insured": true,
+    "slots": [
+      {
+        "slot_id": "slot-e3-open1",
+        "date": "2026-04-17",
+        "window": "13:00-15:00",
+        "available": true
+      },
+      {
+        "slot_id": "slot-e3-open2",
+        "date": "2026-04-21",
+        "window": "09:00-11:00",
+        "available": true
+      }
+    ]
+  },
+  {
+    "contractor_id": "ctr-appl-04",
+    "name": "Heartland Appliance Repair",
+    "trade": "appliance_repair",
+    "license_number": "IL-APR-51209",
+    "rating": 4.6,
+    "hourly_rate_usd": 115.0,
+    "diagnostic_fee_usd": 79.0,
+    "insured": true,
+    "slots": [
+      {
+        "slot_id": "slot-a4-full",
+        "date": "2026-04-16",
+        "window": "09:00-11:00",
+        "available": false
+      },
+      {
+        "slot_id": "slot-a4-open1",
+        "date": "2026-04-17",
+        "window": "10:00-12:00",
+        "available": true
+      },
+      {
+        "slot_id": "slot-a4-open2",
+        "date": "2026-04-20",
+        "window": "08:00-10:00",
+        "available": true
+      }
+    ]
+  }
+]

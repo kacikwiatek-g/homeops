@@ -1,0 +1,50 @@
+[
+  {
+    "sku": "FLT-16251-M13",
+    "name": "ThermoCore 16x25x1 MERV-13 Pleated Furnace Filter (2-pack)",
+    "appliance_id": "app-hvac-01",
+    "unit_price_usd": 24.0,
+    "in_stock": true,
+    "diy_safe": true
+  },
+  {
+    "sku": "AS-MESH-10",
+    "name": "AquaShine DW400 Lower Mesh Filter Screen",
+    "appliance_id": "app-dw-02",
+    "unit_price_usd": 19.0,
+    "in_stock": true,
+    "diy_safe": true
+  },
+  {
+    "sku": "AS-PUMP-400",
+    "name": "AquaShine DW400 Drain Pump Assembly",
+    "appliance_id": "app-dw-02",
+    "unit_price_usd": 145.0,
+    "in_stock": true,
+    "diy_safe": false
+  },
+  {
+    "sku": "HM-ANODE-50",
+    "name": "HydroMax 50G Magnesium Anode Rod",
+    "appliance_id": "app-wh-03",
+    "unit_price_usd": 42.0,
+    "in_stock": true,
+    "diy_safe": true
+  },
+  {
+    "sku": "ED-BACKPLATE-V4",
+    "name": "EcoDial Pro V4 Smart Thermostat Wall Backplate",
+    "appliance_id": "app-thm-04",
+    "unit_price_usd": 35.0,
+    "in_stock": true,
+    "diy_safe": true
+  },
+  {
+    "sku": "TC-BLOWER-9000",
+    "name": "ThermoCore 9000 Variable-Speed Blower Motor Assembly",
+    "appliance_id": "app-hvac-01",
+    "unit_price_usd": 310.0,
+    "in_stock": true,
+    "diy_safe": false
+  }
+]
